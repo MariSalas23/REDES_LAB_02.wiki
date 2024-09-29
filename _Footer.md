@@ -143,6 +143,11 @@ Aunque no se consiguió conectar los dispositivos móviles a la WLAN, si se logr
 #### Tabla de Subnetting
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/sub1.png)
 
+##### Proceso
+Para calcular la dirección de broadcast de una red, identificamos la dirección IP y su máscara de subred. Ambas se convierten a binario, luego se realiza una operación AND entre la dirección IP y la máscara para obtener la dirección de red. Con esta dirección, se localizan los bits de host (ceros en la máscara) y se cambian todos esos bits por 1 en la dirección de red para obtener la dirección de broadcast. Por ejemplo, para la red 172.17.40.0/22, la dirección de broadcast resultante sería 172.17.43.255.
+
+![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/pro.png)
+
 #### Tabla de Direccionamiento
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/a.png)
 
@@ -203,5 +208,7 @@ Se recomienda trabajar utilizando comandos como *show interfaces*, *show vlan br
 
 ## 7. Referencias
 [1] "Cisco Packet Tracer", *Cisco Systems*, 2024. [Enlace]. Disponible: https://www.netacad.com/courses/networking/
+
 [2] "Configuración de una red con múltiples VLAN y servicio DHCP en un mismo servidor - Packet Tracer", YouTube, 2021. [Online]. Disponible: https://www.youtube.com/watch?v=Ekr0vXDnlrM&list=LL&index=7. [Accessed: 28-Sep-2024].
+
 [3] "Como Configurar un WLC y Servidor DHCP", YouTube, 2023. [Online]. Disponible: https://www.youtube.com/watch?v=WRF9f2hPIRA. [Accessed: 28-Sep-2024].
