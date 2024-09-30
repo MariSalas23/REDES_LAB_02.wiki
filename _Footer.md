@@ -157,23 +157,27 @@ Para calcular la dirección de broadcast de una red, identificamos la dirección
 Respecto al proceso de configuración del DNS, primero se le asigna de forma estática su IP, es 161.130.2.4, la cual es la que se pone para configurar el DNS server en los dispositivos con el DHCP. Como se muestra en la siguiente imagen, el servicio de DHCP define el dominio como  *www.jnm.net* y lo dirige a 161.130.2.5, número que hace referencia al Web Server al ser su IP. Esto es lo que permite modificar el HTML y darle personalización a la página web.
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/server.png)
+
 **Figura 13.** Servidor DNS.
 
 #### HTTP
 Para configurar el servicio de HTTP primero se configuró la dirección IP de forma estática, de acuerdo con la tabla de direccionamiento. Como pertenece a la red de SERVERS, su dirección es 161.130.2.5, perteneciendo a la red 161.132.130.0 / 28. La máscara fue seleccionada para permitir 10 host, como indicaba el laboratorio. Finalmente, se modifica el index.html para que muestre la página personalizada que aparece en la *Figura 2*.
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/http.png)
+
 **Figura 14.** HTTP.
 
 Los servicios DNS y HTTP demuestran ser exitosos y tienen el comportamiento esperado. Lo anterior se debe a que existe la debida conexión entre el servidor web y el servidor DNS, como se evidencia en la simulación. Además, se logra visualizar la página web como se ve en la *Figura 2* al ingresar, desde un PC por medio del web browser, *www.jnm.net*, que es la dirección creada a partir de las iniciales de los integrantes.
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/con1.png)
+
 **Figura 15.** Conexión entre DNS y HTTP.
 
 #### DHCP
 Continuando con el DHCP, se configura de manera estática su dirección IP, la cual pertenece a la red SOHO. Cada VLAN tiene su propio default gateway y dirección IP de inicio (con su respectiva máscara delimitada en la tabla), aunque comparten DNS Server (161.130.2.4) y WLC  (172.17.55.5). Todo esto se puede ver en la *Figura 3*, que aparece al inicio de la wiki. Finalmente, en R_SOHO se asignó como IP helper la dirección 172.17.55.2, haciendo referencia al servidor DHCP. La configuración del servicio se puede evidenciar con la conexión entre el servidor de DHCP y los diferentes dispositivos. 
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/disp.png)
+
 **Figura 16.** Conexión entre Servidor DHCP y dispositivos.
 
 La *Figura 3* también muestra una captura de cómo se le asigna al PC su dirección IP por medio del DHCP con éxito, demostrando una buena conexión, tanto a nivel físico como lógico, entre los dispositivos. Es decir, con una correcta comunicación gracias a las VLANs, su configuración en los diferentes switches, y buen manejo del R_SOHO.
@@ -183,22 +187,26 @@ La *Figura 3* también muestra una captura de cómo se le asigna al PC su direcc
 El flujo bidireccional de datos generados al acceder a la página alojada en el servidor Web por los nodos terminales de las diferentes VLAN que conforman la topología de la *Figura 1*, utilizando el DNS, permite la comunicación entre las redes y dentro de estas mismas. Inicialmente, se confirma que exista conexión de los routers a los dispositivos y al revés. En la captura del simulador se evidencia como esto fue exitoso, indicando un buen manejo del enrutamiento. En este caso, en R_SOHO se encuentran los gateways de las VLANs, demostrando conectividad de un PC al Gateway.
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/routers.png)
+
 **Figura 17.** Conexión entre dispositivos y routers.
 
 Además, con la simulación también se verifica la conectividad entre PCs. Estos dispositivos pertenecen a diferentes VLANs y aun así pueden comunicarse, siendo indicativo de la correcta configuración de R_SOHO y de los switches.
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/cond.png)
+
 **Figura 18.** Conexión entre dispositivos.
 
 Para terminar, a continuación se muestra la página abierta desde el PC4. Toda esta información sugiere que debe existir una conexión entre todos los nodos (terminales e intermedios) para lograr el funcionamiento de una red empresarial, escenario aplicable a la vida real. Entonces, que la simulación muestra capturas exitosas, indica la correcta configuración de la topología.
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/PC4.png)
+
 **Figura 19.** Visualización de la página desde PC4.
 
 ## 5. Desafíos
 Durante el proceso de configuración en **Cisco Packet Tracer**, uno de los desafíos más grandes fue la correcta configuración de las VLANs y la asignación de direcciones IP dinámicas utilizando DHCP, ya que antes de lograr aplicar el servicio DHCP, la comunicación entre diferentes VLANs fallaba, posiblemente debido a un error al momento de configurar las direcciones de manera estática. Por ello, se realizó una búsqueda de información y se utilizó la fuente [2] para resolver dudas y seguir los pasos para implementar las VLANs y el DHCP. Igualmente, se presentaban problemas en la capa 3 en el enrutamiento, pero se solucionó creando rutas estáticas. La configuración del WLC también fue un gran reto, que al final no se pudo solucionar, ya que, aunque se ingresaba a la página resultante de la IP del WLC desde el web browser del PC, la configuración no se guardaba correctamente y no permitía avanzar al siguiente paso de abrir https://WLC_IP. El proceso descrito en [3] se intentó en los computadores de los tres integrantes del grupo. De acuerdo con la simulación, existe conectividad entre el PC1, el WLC y el LAP, indicando funcionamiento de la capa física y de la capa de enlace, por lo que el problema puede estar relacionado directamente con la configuración del WLC y no con las conexiones realizadas en la red por medio de los switches.
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_02/raw/main/desafio.png)
+
 **Figura 20.** Conexión entre LAP, WLC y PC.
 
 ## 6. Conclusiones y Recomendaciones
